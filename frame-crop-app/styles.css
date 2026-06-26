@@ -1,0 +1,221 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f1eb;
+  color: #231f20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 320px;
+  min-height: 100vh;
+}
+
+.workspace {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background:
+    linear-gradient(45deg, #ddd 25%, transparent 25%),
+    linear-gradient(-45deg, #ddd 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ddd 75%),
+    linear-gradient(-45deg, transparent 75%, #ddd 75%);
+  background-color: #f7f7f7;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-size: 20px 20px;
+}
+
+.stage-wrap {
+  position: relative;
+  width: min(72vh, 82vw);
+  aspect-ratio: 1122 / 1402;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  touch-action: none;
+}
+
+#fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drop-zone {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  place-items: center;
+  gap: 10px;
+  min-width: 148px;
+  min-height: 52px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid rgb(35 31 32 / 12%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 88%);
+  color: #5a5148;
+  cursor: pointer;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: opacity 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.drop-zone.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+.drop-zone.is-active {
+  background: rgb(255 248 221 / 92%);
+}
+
+.drop-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #b88a19;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 24px;
+  border-left: 1px solid rgb(35 31 32 / 10%);
+  background: #fffdfa;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.brand p,
+.hint {
+  margin: 8px 0 0;
+  color: #6e665f;
+  line-height: 1.45;
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button,
+.file-button {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 1px solid rgb(35 31 32 / 14%);
+  border-radius: 8px;
+  background: #f8f3ea;
+  color: #231f20;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.file-button:hover {
+  border-color: rgb(184 138 25 / 55%);
+}
+
+.primary {
+  width: 100%;
+  border-color: #a77b12;
+  background: #b88a19;
+  color: white;
+  font-weight: 700;
+}
+
+.control {
+  display: grid;
+  gap: 8px;
+}
+
+.control span {
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #b88a19;
+}
+
+.nudge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(3, 42px);
+  justify-content: center;
+  gap: 8px;
+}
+
+.nudge-grid button:nth-child(1) {
+  grid-column: 2;
+}
+
+.nudge-grid button:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.nudge-grid button:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.nudge-grid button:nth-child(4) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    min-height: 64vh;
+    padding: 18px;
+  }
+
+  .stage-wrap {
+    width: min(88vw, 56vh);
+  }
+
+  .controls {
+    border-left: 0;
+    border-top: 1px solid rgb(35 31 32 / 10%);
+  }
+}

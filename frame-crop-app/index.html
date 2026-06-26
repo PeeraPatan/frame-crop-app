@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frame Crop Mockup</title>
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="พื้นที่จัดรูป">
+        <div class="stage-wrap">
+          <canvas id="editorCanvas" width="1122" height="1402"></canvas>
+          <input id="fileInput" type="file" accept="image/*" />
+          <label class="drop-zone" id="dropZone" for="fileInput" title="เลือกหรือลากรูปเข้ามา">
+            <span class="drop-icon">+</span>
+            <span>เลือกรูป</span>
+          </label>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="เครื่องมือ">
+        <div class="brand">
+          <h1>Frame Crop</h1>
+          <p>จัดรูปให้พอดีกับกรอบทอง แล้วส่งออกเป็น PNG โปร่งใส</p>
+        </div>
+
+        <div class="tool-row">
+          <label class="file-button" for="fileInput">เลือกรูป</label>
+          <button id="fitButton" type="button" title="จัดให้เต็มกรอบ">Fit</button>
+          <button id="centerButton" type="button" title="จัดให้อยู่กลาง">Center</button>
+          <button id="resetButton" type="button" title="เริ่มใหม่">Reset</button>
+        </div>
+
+        <label class="control">
+          <span>ซูม</span>
+          <input id="zoomInput" type="range" min="0.2" max="4" step="0.01" value="1" />
+        </label>
+
+        <label class="control">
+          <span>หมุน</span>
+          <input id="rotateInput" type="range" min="-45" max="45" step="1" value="0" />
+        </label>
+
+        <div class="nudge-grid" aria-label="ขยับรูป">
+          <button data-nudge="up" type="button" title="ขยับขึ้น">↑</button>
+          <button data-nudge="left" type="button" title="ขยับซ้าย">←</button>
+          <button data-nudge="down" type="button" title="ขยับลง">↓</button>
+          <button data-nudge="right" type="button" title="ขยับขวา">→</button>
+        </div>
+
+        <button class="primary" id="downloadButton" type="button">ดาวน์โหลด PNG</button>
+        <p class="hint">ลากเพื่อขยับ ใช้ล้อเมาส์หรือ pinch เพื่อซูม</p>
+      </aside>
+    </main>
+
+    <script src="./app.js?v=4"></script>
+  </body>
+</html>
